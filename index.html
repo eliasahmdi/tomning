@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    Responsiv version med:
+    • Förbättrat navigationsfält som har bakgrund och skugga även innan scroll.
+    • Temaknapp flyttad till högerkant efter meny-länkar.
+    • Hamburgermeny visas både efter scroll och på mindre skärmar (t.ex. mobil). Länkarna viks ihop i en vertikal lista när menyn öppnas.
+    • Textstorlekar och avstånd justeras för mobil, surfplatta och desktop.
+    Lägg denna HTML-fil tillsammans med hero.png och decorative.png.
+  -->
+  <title>SnabbtTömning – Dödsbotömning & lägenhetstömning</title>
+  <meta name="description" content="SnabbtTömning erbjuder dödsbotömning & lägenhetstömning i Stockholm." />
+
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --panel: rgba(0, 0, 0, 0.55);
+      --panel2: rgba(0, 0, 0, 0.72);
+      --text: #f2f2f2;
+      --muted: #dcdcdc;
+      --gold: #d4af37;
+      --gold2: #f9d76a;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    body.light-theme {
+      --bg: #faf9f6;
+      --panel: rgba(255, 255, 255, 0.8);
+      --panel2: rgba(255, 255, 255, 0.9);
+      --text: #1a1a1a;
+      --muted: #4a4a4a;
+      --gold: #b18827;
+      --gold2: #d3a84f;
+      --line: rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', 'Arial', sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* NAVIGATION */
+    nav {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background-color: var(--panel);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.3s, padding 0.3s;
+    }
+    nav .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+    nav.scrolled {
+      background-color: var(--panel2);
+      padding: 0.5rem 1.5rem;
+    }
+    nav .brand a {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    nav ul.nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul.nav-links li a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    nav ul.nav-links li a:hover {
+      background-color: rgba(212, 175, 55, 0.18);
+      color: var(--gold2);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .theme-toggle:hover {
+      background-color: rgba(212, 175, 55, 0.15);
+    }
+    .menu-button {
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gold);
+      user-select: none;
+      display: none;
+    }
+    /* visa knappen efter scroll */
+    nav.scrolled .menu-button {
+      display: block;
+    }
+    /* RESPONSIVITET: visa hamburger och dölj länkar på små skärmar */
+    @media (max-width: 860px) {
+      .menu-button {
+        display: block;
+      }
+      nav ul.nav-links {
+        display: none;
+      }
+      nav ul.nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--panel);
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+      }
+      nav ul.nav-links.open li {
+        margin: 0.4rem 0;
+        text-align: center;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      background-image: url('hero.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: clamp(4rem, 12vw, 7rem) 1rem;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.8));
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0 auto 1rem auto;
+      color: var(--gold2);
+      letter-spacing: 0.7px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.65);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      margin: 0 auto 2rem auto;
+      max-width: 800px;
+      color: var(--muted);
+      text-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn {
+      padding: 0.9rem 1.8rem;
+      border: 2px solid var(--gold);
+      background-color: rgba(0,0,0,0.25);
+      color: var(--gold);
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      transition: 0.25s;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .btn:hover {
+      background-color: var(--gold);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: clamp(3.5rem, 8vw, 4.5rem) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      margin-bottom: 1.6rem;
+      color: var(--gold2);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .section-content {
+      background-color: var(--panel);
+      padding: clamp(1.8rem, 4vw, 2.6rem);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      max-width: 980px;
+      margin: 0 auto;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.5);
+      border: 1px solid var(--line);
+    }
+    section p, section ul {
+      max-width: 900px;
+      margin: 0 auto 1rem auto;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+    section ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    section ul li {
+      text-align: center;
+      padding: 0.35rem 0;
+      color: var(--text);
+    }
+
+    .decorative-bg {
+      background-image: url('decorative.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .decorative-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.75));
+      pointer-events: none;
+    }
+    .decorative-bg > * { position: relative; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .pricing-card {
+      background: rgba(0,0,0,0.45);
+      padding: 1.6rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      text-align: center;
+      color: var(--text);
+    }
+    .pricing-card h3 {
+      margin: 0 0 0.4rem 0;
+      color: var(--gold2);
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .pricing-card p {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .process-steps .step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      justify-content: center;
+    }
+    .process-steps .step-number {
+      background-color: var(--gold);
+      color: var(--bg);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+    }
+    .process-steps .step-content {
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+      max-width: 520px;
+    }
+
+    .contact-form {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .contact-form label {
+      display: block;
+      margin: 0.7rem 0 0.35rem;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: left;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      background-color: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: rgba(212,175,55,0.55);
+      box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
+    }
+    .contact-form button {
+      padding: 0.9rem 1.7rem;
+      background-color: var(--gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: 0.2s ease;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .contact-form button:hover {
+      background-color: var(--gold2);
+      transform: translateY(-1px);
+    }
+    footer {
+      background-color: var(--panel2);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Sätt dagläge vid sidladdning om klockan 7-19
+      var hour = new Date().getHours();
+      if (hour >= 7 && hour < 19) {
+        document.body.classList.add('light-theme');
+      }
+      var nav = document.querySelector('nav');
+      var menuButton = nav.querySelector('.menu-button');
+      var navLinks = nav.querySelector('.nav-links');
+      var themeToggle = nav.querySelector('.theme-toggle');
+      // hamburger click
+      menuButton.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+      });
+      // scroll event
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 120) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+          navLinks.classList.remove('open');
+        }
+      });
+      // theme toggle update
+      function updateThemeIcon() {
+        if (document.body.classList.contains('light-theme')) {
+          themeToggle.textContent = '🌙';
+        } else {
+          themeToggle.textContent = '🌞';
+        }
+      }
+      updateThemeIcon();
+      themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('light-theme');
+        updateThemeIcon();
+      });
+    });
+  </script>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="brand"><a href="#start">SnabbtTömning</a></div>
+      <ul class="nav-links">
+        <li><a href="#start">Start</a></li>
+        <li><a href="#dodsbotomning">Dödsbotömning</a></li>
+        <li><a href="#lagenhet">Lägenhet &amp; Hus</a></li>
+        <li><a href="#priser">Priser</a></li>
+        <li><a href="#process">Så går det till</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" aria-label="Byt dag/natt">🌙</button>
+        <div class="menu-button">&#9776;</div>
+      </div>
+    </div>
+  </nav>
+
+  <section id="start" class="hero">
+    <div class="hero-inner">
+      <h1>Dödsbotömning & lägenhetstömning – snabbt och respektfullt</h1>
+      <p>SnabbtTömning hjälper privatpersoner, anhöriga och fastighetsägare med trygg och effektiv tömning i Stockholm.</p>
+      <div class="cta-buttons">
+        <a class="btn" href="#kontakt">Ring oss</a>
+        <a class="btn" href="#kontakt">Få gratis offert</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="varfor">
+    <h2>Varför SnabbtTömning?</h2>
+    <div class="section-content">
+      <ul>
+        <li>Snabba tider – ofta inom 24–48&nbsp;h</li>
+        <li>Fast pris – inga överraskningar</li>
+        <li>Respektfull hantering av dödsbo</li>
+        <li>Sortering, återvinning &amp; bortforsling</li>
+        <li>Försäkrat &amp; seriöst företag</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tjanster">
+    <h2>Tjänster</h2>
+    <div class="section-content">
+      <ul>
+        <li>Dödsbotömning</li>
+        <li>Lägenhet &amp; hus</li>
+        <li>Källare, vind &amp; garage</li>
+        <li>Kontor &amp; lokaler</li>
+        <li>Grovsopor &amp; återvinning</li>
+        <li>Städ (tillägg)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dodsbotomning">
+    <h2>Dödsbotömning – trygg hjälp i en svår stund</h2>
+    <div class="section-content">
+      <p>Att tömma ett dödsbo kan vara både känslomässigt och praktiskt tungt. Hos SnabbtTömning arbetar vi lugnt, respektfullt och effektivt – med full förståelse för situationen.</p>
+      <ul>
+        <li>Genomgång på plats eller via bilder</li>
+        <li>Fast pris innan start</li>
+        <li>Sortering: behålla / skänka / återvinna / slänga</li>
+        <li>Snabb och diskret hantering</li>
+        <li>Möjlighet till städ efteråt</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lagenhet">
+    <h2>Lägenhets- och hustömning</h2>
+    <div class="section-content">
+      <p>Vi tömmer lägenheter, villor och radhus snabbt och smidigt – oavsett anledning.</p>
+      <ul>
+        <li>Flytt</li>
+        <li>Försäljning</li>
+        <li>Uthyrning</li>
+        <li>Renovering</li>
+        <li>Dödsbo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="priser" class="decorative-bg">
+    <h2>Priser</h2>
+    <div class="section-content">
+      <div class="pricing-grid">
+        <div class="pricing-card"><h3>1&nbsp;rok</h3><p>Från 4&nbsp;000&nbsp;kr</p></div>
+        <div class="pricing-card"><h3>2&nbsp;rok</h3><p>Från 6&nbsp;000&nbsp;kr</p></div>
+        <div class="pricing-card"><h3>3&nbsp;rok</h3><p>Från 9&nbsp;000&nbsp;kr</p></div>
+      </div>
+      <p style="margin-top: 1.5rem;">Priset beror på mängd bohag, tillgänglighet, tunga föremål och avstånd till återvinning.<br/>Alltid fast pris &amp; gratis offert.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2>Så går det till</h2>
+    <div class="section-content">
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">Kontakta oss</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">Skicka bilder eller boka visning</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">Du får fast pris</div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">Vi tömmer &amp; sorterar</div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">Klart – snabbt &amp; tryggt</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <div class="section-content">
+      <p>Har du frågor eller vill du boka en kostnadsfri offert? Fyll i formuläret nedan eller kontakta oss direkt.</p>
+      <div class="contact-form">
+        <form>
+          <label for="name">Namn</label>
+          <input type="text" id="name" name="name" placeholder="Ditt namn" required />
+
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" name="phone" placeholder="08-123 456" />
+
+          <label for="email">E‑post</label>
+          <input type="email" id="email" name="email" placeholder="din@epost.se" />
+
+          <label for="type">Typ av uppdrag</label>
+          <select id="type" name="type">
+            <option value="dodsbo">Dödsbo</option>
+            <option value="lagenhet">Lägenhet / hus</option>
+            <option value="kallare">Källare / vind / garage</option>
+            <option value="kontor">Kontor / lokal</option>
+            <option value="annat">Annat</option>
+          </select>
+
+          <label for="message">Meddelande</label>
+          <textarea id="message" name="message" rows="4" placeholder="Skriv ditt meddelande här..."></textarea>
+
+          <button type="submit">Skicka</button>
+        </form>
+      </div>
+      <p style="margin-top: 1.3rem;">Du kan även kontakta oss direkt på telefon <strong>+46&nbsp;XX&nbsp;XXX&nbsp;XX&nbsp;XX</strong> eller via e‑post <strong>info@snabbttomning.se</strong>.</p>
+      <p>Vi finns i Stockholm och erbjuder våra tjänster i hela Storstockholm.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>SnabbtTömning &copy; 2025 – Snabb, respektfull och trygg tömning</p>
+  </footer>
+</body>
+</html>
